@@ -1,0 +1,16 @@
+<!--
+  Custom Wazuh detection rule
+  Location on the Wazuh manager: /var/ossec/etc/rules/local_rules.xml
+  Detects password spraying: a burst of Windows logon failures (Event ID 4625 / rule 60122)
+  within a short window, regardless of which accounts are targeted.
+  Mapped to MITRE ATT&CK T1110.003 (Password Spraying).
+-->
+<group name="local,authentication_failures,">
+  <rule id="100100" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+    <description>Possible Password Spraying: 5+ Windows logon failures in under 2 minutes</description>
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+  </rule>
+</group>
